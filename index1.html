@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Хан Шашлык — шашлычная в п. г. т. Сабурово, 74А. Шашлык на углях, шаурма, лепёшки из тандыра. Ежедневно 08:00–23:00. Тел: +7 (930) 980-07-70">
+<title>Хан Шашлык — шашлычная в Сабурово | Заказ онлайн</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============ ПЕРЕМЕННЫЕ И БАЗА ============ */
+:root{
+  --dark:#2a1810; --darker:#1a0f0a; --cream:#f5ede0; --cream2:#e8dcc8;
+  --gold:#c4956a; --gold2:#d4a574; --text:#3d2817; --muted:#6b4c3b;
+  --ok:#4ade80; --okd:#16a34a; --err:#ef4444; --warn:#f59e0b;
+  --r-card:20px; --r-btn:30px; --sh:0 10px 30px rgba(42,24,16,.08);
+  --nav-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 16px)}
+body{font-family:'Montserrat',sans-serif;font-size:15px;line-height:1.6;background:var(--cream);color:var(--text);overflow-x:hidden}
+body.lock{overflow:hidden}
+img,svg{display:block}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+a{color:inherit}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{max-width:1200px;margin:0 auto}
+section{padding:80px 5%}
+.sec-tag{font-size:.78rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4.5vw,3.2rem);color:var(--dark);line-height:1.1}
+.sec-title em{font-style:italic;color:var(--gold)}
+.sec-head{text-align:center;margin-bottom:44px}
+.dish{width:100%;height:100%}
+/* скелетон-шиммер для «фото» */
+.sk{position:relative;overflow:hidden;background:linear-gradient(120deg,#e5d7c2,#f2e7d5,#e5d7c2);background-size:200% 100%;animation:shim 1.4s infinite}
+@keyframes shim{to{background-position:-200% 0}}
+body.loaded .sk{animation:none;background:transparent}
+/* ============ ПРОГРЕСС-БАР СКРОЛЛА ============ */
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:1100}
+/* ============ ШАПКА ============ */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 5%;background:rgba(26,15,10,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(196,149,106,.18)}
+.logo{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:700;color:var(--cream);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--gold);font-style:italic}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:var(--cream2);text-decoration:none;font-size:.88rem;font-weight:500;letter-spacing:.3px;padding:8px 2px;transition:color .3s}
+.nav-links a:hover,.nav-links a:focus-visible{color:var(--gold2)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid rgba(196,149,106,.5);background:transparent;color:var(--cream);display:grid;place-items:center;transition:all .3s}
+.icon-btn:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.cart-badge{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--gold);color:var(--darker);font-size:.68rem;font-weight:700;display:none;place-items:center;line-height:20px}
+.cart-badge.on{display:grid}
+.cart-badge.pulse{animation:pulseB .5s}
+@keyframes pulseB{50%{transform:scale(1.45)}}
+.call-btn{display:flex;align-items:center;gap:8px;height:44px;padding:0 20px;border:none;border-radius:var(--r-btn);background:var(--gold);color:#fff;font-size:.85rem;font-weight:600;transition:all .3s}
+.call-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.burger{display:none;width:44px;height:44px;border:none;background:transparent;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.burger span{width:22px;height:2px;background:var(--cream);transition:.3s}
+/* ============ HERO ============ */
+.hero{min-height:92vh;display:grid;grid-template-columns:1.05fr 1fr;background:var(--darker);padding-top:var(--nav-h);position:relative;overflow:hidden}
+.hero-content{padding:60px 5% 60px 6%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,4.9rem);font-weight:900;color:var(--cream);line-height:1.02;margin:14px 0 18px}
+.hero h1 em{display:block;font-style:italic;font-weight:600;color:var(--gold)}
+.hero-divider{width:52px;height:2px;background:var(--gold);margin-bottom:20px}
+.hero-desc{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;color:var(--cream2);max-width:470px;margin-bottom:26px}
+.hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.hchip{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:var(--r-btn);border:1px solid rgba(196,149,106,.35);background:rgba(245,237,224,.06);color:var(--cream2);font-size:.78rem;font-weight:500}
+.hchip .ic{width:14px;height:14px;color:var(--gold2)}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:48px;padding:0 28px;border-radius:var(--r-btn);font-size:.9rem;font-weight:600;text-decoration:none;border:none;transition:all .3s}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 12px 26px rgba(196,149,106,.35)}
+.btn-ghost{background:transparent;color:var(--cream);border:1px solid rgba(196,149,106,.6)}
+.btn-ghost:hover{background:rgba(196,149,106,.15)}
+.btn-dark{background:var(--dark);color:var(--cream)}
+.btn-dark:hover{background:var(--gold)}
+.hero-media{position:relative;overflow:hidden}
+.hero-media .dish{position:absolute;inset:0;will-change:transform}
+/* ============ КАТЕГОРИИ ============ */
+.categories{padding:44px 5%;background:var(--cream);border-bottom:1px solid var(--cream2)}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1000px;margin:0 auto}
+.cat-item{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px;border-radius:16px;transition:transform .3s;text-align:center}
+.cat-item:hover{transform:translateY(-4px)}
+.cat-ico{width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:var(--sh);display:grid;place-items:center;color:var(--gold)}
+.cat-ico .ic{width:22px;height:22px}
+.cat-label{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;font-style:italic;color:var(--text)}
+/* ============ РЕКЛАМНЫЙ БАННЕР ============ */
+.ad-wrap{padding:26px 5% 0}
+.ad-banner{position:relative;max-width:1200px;margin:0 auto;border-radius:var(--r-card);background:linear-gradient(115deg,var(--gold) 0%,#8a5a2e 45%,var(--dark) 100%);color:var(--cream);padding:22px 64px 22px 26px;display:flex;align-items:center;justify-content:space-between;gap:22px;overflow:hidden;transition:opacity .3s,transform .3s}
+.ad-banner.hide{opacity:0;transform:scale(.96)}
+.ad-left{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ad-flame{width:46px;height:46px;border-radius:50%;background:rgba(26,15,10,.35);display:grid;place-items:center;color:#ffd9a0}
+.ad-flame .ic{width:22px;height:22px}
+.ad-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;line-height:1.2}
+.ad-sub{font-size:.8rem;opacity:.85}
+.ad-code{padding:8px 16px;border:1.5px dashed rgba(245,237,224,.7);border-radius:12px;font-weight:700;letter-spacing:3px;font-size:1rem;background:rgba(26,15,10,.25)}
+.ad-timer{font-size:.75rem;opacity:.85;display:flex;align-items:center;gap:6px}
+.ad-timer .ic{width:13px;height:13px}
+.ad-apply{height:44px;padding:0 24px;border:none;border-radius:var(--r-btn);background:var(--cream);color:var(--dark);font-weight:700;font-size:.85rem;transition:all .3s;white-space:nowrap}
+.ad-apply:hover{background:#fff;transform:translateY(-2px)}
+.ad-close{position:absolute;top:10px;right:10px;width:34px;height:34px;border:none;border-radius:50%;background:rgba(26,15,10,.3);color:var(--cream);display:grid;place-items:center;transition:background .3s}
+.ad-close:hover{background:rgba(26,15,10,.55)}
+.ad-close .ic{width:15px;height:15px}
+/* ============ ФАВОРИТЫ (КАРУСЕЛЬ) ============ */
+.specials{background:var(--cream)}
+.spec-top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;max-width:1200px;margin:0 auto 30px;flex-wrap:wrap}
+.spec-arrows{display:flex;gap:10px}
+.arrow-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--dark);display:grid;place-items:center;transition:all .3s}
+.arrow-btn:hover{background:var(--gold);color:#fff}
+.fav-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;max-width:1200px;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fav-track::-webkit-scrollbar{display:none}
+.fav-card{flex:0 0 250px;scroll-snap-align:start;background:#fff;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh);transition:transform .3s}
+.fav-card:hover{transform:translateY(-6px)}
+.fav-img{height:170px}
+.fav-body{padding:14px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fav-name{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:600;line-height:1.25}
+.fav-price{font-family:'Playfair Display',serif;color:var(--gold);font-weight:700;font-size:1.05rem;margin-top:2px}
+.add-round{width:40px;height:40px;border-radius:50%;border:none;background:var(--dark);color:var(--cream);display:grid;place-items:center;transition:all .3s;flex-shrink:0}
+.add-round:hover{background:var(--gold);transform:rotate(90deg)}
+.add-round .ic{width:17px;height:17px}
+/* ============ МЕНЮ ============ */
+.menu-section{background:var(--cream2)}
+.menu-tools{max-width:1200px;margin:0 auto 30px;display:flex;flex-direction:column;gap:14px}
+.search-wrap{position:relative}
+.search-wrap .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.search-wrap input{width:100%;height:48px;padding:0 18px 0 44px;border-radius:var(--r-btn);border:1px solid var(--cream2);background:#fff;font-size:.92rem;transition:border-color .3s,box-shadow .3s}
+.search-wrap input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,149,106,.18)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{height:38px;padding:0 16px;border-radius:19px;border:1px solid rgba(196,149,106,.55);background:transparent;color:var(--text);font-size:.8rem;font-weight:500;transition:all .25s}
+.chip:hover{border-color:var(--dark)}
+.chip.active{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.sort-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sort-row label{font-size:.82rem;color:var(--muted)}
+.sort-row select{height:40px;padding:0 12px;border-radius:12px;border:1px solid var(--cream2);background:#fff;font-size:.85rem;color:var(--text)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:20px;max-width:1200px;margin:0 auto}
+.m-card{background:#fff;border-radius:var(--r-card);overflow:hidden;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s;animation:pop .45s both}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.m-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(42,24,16,.14)}
+.m-img{position:relative;aspect-ratio:4/3}
+.badges{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2}
+.bdg{padding:4px 10px;border-radius:14px;font-size:.64rem;font-weight:700;letter-spacing:.6px;color:#fff}
+.bdg.hit{background:#dc2626}.bdg.new{background:#22c55e}.bdg.spicy{background:var(--warn)}
+.m-body{padding:16px 16px 18px}
+.m-body h4{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:600;line-height:1.25;margin-bottom:4px}
+.m-body p{font-size:.82rem;color:var(--muted);margin-bottom:12px;min-height:2.4em}
+.m-row{display:flex;align-items:center;justify-content:space-between}
+.m-price{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:var(--gold)}
+.m-empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-style:italic}
+/* ============ О НАС ============ */
+.about{background:var(--cream)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;max-width:1100px;margin:0 auto}
+.about-media{border-radius:24px;overflow:hidden;height:420px;box-shadow:0 24px 60px rgba(42,24,16,.18)}
+.about p{color:var(--muted);margin:14px 0}
+.stats{display:flex;gap:34px;margin-top:26px;flex-wrap:wrap}
+.stat b{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:700}
+.stat span{font-size:.8rem;color:var(--muted)}
+/* ============ ЧАСЫ ============ */
+.hours{background:var(--cream2)}
+.hours-box{max-width:640px;margin:0 auto;background:var(--dark);border-radius:24px;padding:44px 40px;box-shadow:0 26px 60px rgba(26,15,10,.28)}
+.hours-box h2{font-family:'Playfair Display',serif;font-style:italic;color:var(--cream);font-size:2rem;text-align:center;margin-bottom:26px}
+.hrow{display:flex;justify-content:space-between;padding:12px 4px;border-bottom:1px solid rgba(196,149,106,.18);color:var(--cream);font-size:.95rem}
+.hrow:last-of-type{border:none}
+.hrow b{color:var(--gold2);font-weight:600}
+.hstatus{margin-top:22px;padding:13px;border-radius:14px;background:rgba(196,149,106,.14);color:var(--cream);text-align:center;font-size:.9rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:8px;animation:pls 2s infinite}
+.dot.off{background:var(--err);animation:none}
+@keyframes pls{50%{opacity:.4}}
+/* ============ КОНТАКТЫ ============ */
+.contacts{background:var(--cream)}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1000px;margin:0 auto}
+.c-card{background:#fff;border-radius:var(--r-card);padding:32px 22px;text-align:center;box-shadow:var(--sh);transition:transform .3s}
+.c-card:hover{transform:translateY(-5px)}
+.c-ico{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--dark);color:var(--gold2);display:grid;place-items:center}
+.c-ico .ic{width:22px;height:22px}
+.c-card h4{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;margin-bottom:6px}
+.c-card p,.c-card a{font-size:.95rem;color:var(--muted);font-weight:500;text-decoration:none}
+.c-card a:hover{color:var(--gold)}
+.map-box{max-width:1100px;margin:30px auto 0;height:320px;border-radius:24px;overflow:hidden;box-shadow:var(--sh);background:var(--cream2)}
+.map-box iframe{width:100%;height:100%;border:0}
+/* ============ ОТЗЫВЫ ============ */
+.reviews{background:var(--cream2)}
+.rev-summary{max-width:1100px;margin:0 auto 30px;background:#fff;border-radius:var(--r-card);padding:26px 30px;box-shadow:var(--sh);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.rev-avg{display:flex;align-items:center;gap:18px}
+.rev-avg b{font-family:'Playfair Display',serif;font-size:3.2rem;color:var(--gold);line-height:1}
+.rev-avg .stars{color:var(--warn);font-size:1rem;letter-spacing:2px}
+.rev-avg small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.rev-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;max-width:1100px;margin:0 auto 44px}
+.rev-card{background:#fff;border-radius:var(--r-card);padding:24px;box-shadow:var(--sh);animation:pop .45s both}
+.rev-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rev-ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--dark),#5a3a22);color:var(--gold2);font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;display:grid;place-items:center;flex-shrink:0}
+.rev-name{font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rev-date{font-size:.72rem;color:var(--muted);font-weight:400}
+.new-bdg{padding:2px 8px;border-radius:10px;background:rgba(34,197,94,.14);color:var(--okd);font-size:.64rem;font-weight:700}
+.rev-stars{color:var(--warn);font-size:.82rem;letter-spacing:1.5px;margin-bottom:8px}
+.rev-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.06rem;color:var(--muted)}
+.rev-like{margin-top:14px;display:flex;align-items:center;gap:7px;border:none;background:transparent;color:var(--muted);font-size:.8rem;font-weight:600;padding:6px 10px;border-radius:12px;transition:all .25s}
+.rev-like:hover{background:var(--cream)}
+.rev-like.liked{color:#e11d48}
+.rev-like .ic{width:15px;height:15px}
+.rev-form{max-width:600px;margin:0 auto;background:#fff;border-radius:24px;padding:38px 34px;box-shadow:0 20px 50px rgba(42,24,16,.1)}
+.rev-form h3{font-family:'Playfair Display',serif;font-style:italic;font-size:1.7rem;text-align:center;margin-bottom:24px;color:var(--dark)}
+.f-group{margin-bottom:16px}
+.f-group label{display:block;font-size:.82rem;font-weight:600;margin-bottom:7px;color:var(--dark)}
+.f-group input,.f-group textarea,.f-group select{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--cream2);background:var(--cream);font-size:.92rem;transition:border-color .3s,box-shadow .3s}
+.f-group input:focus,.f-group textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(196,149,106,.18);background:#fff}
+.f-group textarea{min-height:96px;resize:vertical}
+.f-group .err{border-color:var(--err)!important;box-shadow:0 0 0 3px rgba(239,68,68,.15)!important}
+.rate-input{display:flex;gap:6px}
+.rate-input button{border:none;background:transparent;font-size:1.7rem;line-height:1;color:var(--cream2);transition:color .2s,transform .2s;padding:2px}
+.rate-input button.on,.rate-input button:hover{color:var(--warn)}
+.rate-input button:active{transform:scale(1.2)}
+/* ============ ФУТЕР ============ */
+footer{background:var(--darker);color:var(--cream);padding:56px 5% 26px;text-align:center}
+.f-logo{font-family:'Playfair Display',serif;font-size:2.1rem;font-weight:700}
+.f-logo span{color:var(--gold);font-style:italic}
+.f-slogan{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold2);font-size:1.1rem;margin:8px 0 26px}
+.f-links{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;margin-bottom:26px}
+.f-links a{color:var(--cream2);text-decoration:none;font-size:.86rem;transition:color .3s}
+.f-links a:hover{color:var(--gold2)}
+.f-bottom{border-top:1px solid rgba(196,149,106,.18);padding-top:20px;font-size:.78rem;color:rgba(245,237,224,.5)}
+/* ============ КОРЗИНА (ОТДЕЛЬНАЯ ВКЛАДКА) ============ */
+.cart-view{position:fixed;inset:0;z-index:1200;background:var(--cream);display:flex;flex-direction:column;transform:translateX(102%);transition:transform .38s cubic-bezier(.22,.8,.3,1);visibility:hidden}
+.cart-view.open{transform:none;visibility:visible}
+.cv-head{background:var(--dark);color:var(--cream);padding:14px 5%;display:flex;align-items:center;gap:14px;min-height:var(--nav-h)}
+.cv-head h2{font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;font-weight:600}
+.cv-head small{color:var(--gold2);font-size:.82rem}
+.cv-body{flex:1;overflow-y:auto;padding:22px 5%}
+.cv-list{max-width:860px;margin:0 auto}
+.cv-item{display:grid;grid-template-columns:86px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:12px;margin-bottom:12px;box-shadow:var(--sh);transition:transform .25s,opacity .25s;touch-action:pan-y}
+.cv-item.removing{opacity:0;transform:translateX(60px)}
+.cv-img{width:86px;height:86px;border-radius:12px;overflow:hidden}
+.cv-name{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.05rem;line-height:1.25}
+.cv-each{font-size:.76rem;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:10px;margin-top:8px}
+.qty button{width:34px;height:34px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--dark);display:grid;place-items:center;transition:all .25s}
+.qty button:hover{background:var(--gold);color:#fff}
+.qty button .ic{width:14px;height:14px}
+.qty b{min-width:22px;text-align:center;font-size:.95rem}
+.cv-right{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.cv-sum{font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);font-size:1.1rem}
+.cv-del{width:36px;height:36px;border:none;border-radius:50%;background:var(--cream);color:var(--muted);display:grid;place-items:center;transition:all .25s}
+.cv-del:hover{background:var(--err);color:#fff}
+.cv-del .ic{width:15px;height:15px}
+.cv-empty{text-align:center;padding:70px 20px;color:var(--muted)}
+.cv-empty .ic{width:64px;height:64px;margin:0 auto 18px;color:var(--gold);opacity:.55;stroke-width:1.4}
+.cv-empty h3{font-family:'Playfair Display',serif;font-style:italic;color:var(--dark);font-size:1.5rem;margin-bottom:8px}
+.cv-empty p{font-size:.9rem;margin-bottom:22px}
+.cv-foot{background:#fff;border-top:1px solid var(--cream2);padding:16px 5% calc(16px + env(safe-area-inset-bottom))}
+.cv-foot-in{max-width:860px;margin:0 auto}
+.promo-row{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.promo-row input{flex:1;min-width:140px;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--cream2);background:var(--cream);font-size:.88rem;text-transform:uppercase}
+.promo-row input:focus{outline:none;border-color:var(--gold)}
+.promo-apply{height:42px;padding:0 18px;border:none;border-radius:12px;background:var(--dark);color:var(--cream);font-size:.82rem;font-weight:600;transition:background .3s}
+.promo-apply:hover{background:var(--gold)}
+.promo-chip{display:none;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;background:rgba(34,197,94,.14);color:var(--okd);font-size:.8rem;font-weight:700}
+.promo-chip.on{display:inline-flex}
+.promo-chip button{border:none;background:transparent;color:inherit;display:grid;place-items:center}
+.promo-chip .ic{width:13px;height:13px}
+.seg{display:flex;gap:8px;margin-bottom:12px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:12px;border:1px solid var(--cream2);background:var(--cream);font-size:.84rem;font-weight:600;color:var(--muted);transition:all .25s;cursor:pointer}
+.seg span .ic{width:15px;height:15px}
+.seg input:checked + span{background:var(--dark);color:var(--cream);border-color:var(--dark)}
+.t-row{display:flex;justify-content:space-between;font-size:.88rem;color:var(--muted);padding:3px 0}
+.t-row.disc{color:var(--okd)}
+.t-total{display:flex;justify-content:space-between;align-items:center;margin:10px 0 14px;padding-top:10px;border-top:1px dashed var(--cream2)}
+.t-total span{font-weight:600}
+.t-total b{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold)}
+.checkout-btn{width:100%;height:52px;border:none;border-radius:var(--r-btn);background:var(--gold);color:#fff;font-size:.98rem;font-weight:700;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px}
+.checkout-btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.checkout-btn:disabled{opacity:.5;pointer-events:none}
+/* ============ МОДАЛКИ ============ */
+.overlay{position:fixed;inset:0;z-index:1600;background:rgba(26,15,10,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:grid;place-items:center;padding:18px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.overlay.open{opacity:1;visibility:visible}
+.modal{background:var(--cream);border-radius:24px;padding:36px 32px;width:min(520px,100%);max-height:90vh;overflow-y:auto;position:relative;transform:translateY(24px) scale(.97);transition:transform .3s}
+.overlay.open .modal{transform:none}
+.m-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border:none;border-radius:50%;background:var(--cream2);color:var(--dark);display:grid;place-items:center;transition:all .25s}
+.m-close:hover{background:var(--dark);color:var(--cream)}
+.m-close .ic{width:16px;height:16px}
+.call-ico{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center}
+.call-ico .ic{width:26px;height:26px}
+.modal h2{font-family:'Playfair Display',serif;font-style:italic;font-size:1.7rem;color:var(--dark);text-align:center;margin-bottom:6px}
+.call-num{display:block;text-align:center;font-family:'Playfair Display',serif;font-size:1.65rem;font-weight:700;color:var(--dark);text-decoration:none;margin:14px 0 4px;transition:color .25s}
+.call-num:hover{color:var(--gold)}
+.call-hours{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:22px}
+.modal .btn{width:100%;margin-top:10px}
+.btn-wa{background:transparent;border:1.5px solid #25d366;color:#128c42}
+.btn-wa:hover{background:#25d366;color:#fff}
+.co-summary{background:#fff;border-radius:16px;padding:18px;margin-bottom:20px}
+.co-summary h4{font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:10px}
+.co-line{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);padding:4px 0}
+.co-total{display:flex;justify-content:space-between;font-weight:700;margin-top:8px;padding-top:8px;border-top:1px dashed var(--cream2)}
+.co-total b{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.2rem}
+.success-ico{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:rgba(34,197,94,.15);color:var(--okd);display:grid;place-items:center}
+.success-ico .ic{width:34px;height:34px}
+.modal .s-text{text-align:center;color:var(--muted);font-size:.92rem;margin-bottom:22px}
+/* ============ ТОСТЫ ============ */
+.toast-wrap{position:fixed;top:calc(var(--nav-h) + 12px);right:16px;z-index:1800;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:min(360px,calc(100vw - 32px))}
+.toast{display:flex;align-items:center;gap:11px;background:var(--dark);color:var(--cream);padding:12px 16px;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);font-size:.86rem;font-weight:500;animation:tIn .35s cubic-bezier(.22,.9,.3,1.2);pointer-events:auto}
+.toast.out{animation:tOut .3s forwards}
+@keyframes tIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+@keyframes tOut{to{opacity:0;transform:translateY(-14px)}}
+.t-ico{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.t-ico .ic{width:13px;height:13px;stroke-width:2.6}
+.toast.success .t-ico{background:rgba(74,222,128,.2);color:var(--ok)}
+.toast.error .t-ico{background:rgba(239,68,68,.2);color:var(--err)}
+.toast.info .t-ico{background:rgba(196,149,106,.25);color:var(--gold2)}
+/* ============ ЛЕТАЮЩАЯ ИКОНКА В КОРЗИНУ ============ */
+.fly{position:fixed;z-index:1900;width:52px;height:52px;border-radius:50%;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.3);pointer-events:none;transition:transform .7s cubic-bezier(.4,-0.1,.6,1),opacity .7s}
+/* ============ НИЖНЯЯ НАВИГАЦИЯ (МОБ) ============ */
+.bottom-nav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1100;background:rgba(26,15,10,.97);backdrop-filter:blur(12px);grid-template-columns:repeat(5,1fr);padding:7px 6px calc(7px + env(safe-area-inset-bottom));border-top:1px solid rgba(196,149,106,.2)}
+.bn-btn{position:relative;border:none;background:transparent;color:var(--cream2);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.6rem;font-weight:500;padding:5px 0;min-height:44px;justify-content:center;transition:color .25s}
+.bn-btn .ic{width:20px;height:20px}
+.bn-btn.active,.bn-btn:hover{color:var(--gold2)}
+.bn-badge{position:absolute;top:3px;right:calc(50% - 17px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--gold);color:var(--darker);font-size:.6rem;font-weight:700;display:none;place-items:center;line-height:16px}
+.bn-badge.on{display:grid}
+/* ============ STICKY CTA (МОБ) ============ */
+.sticky-cta{display:none;position:fixed;left:12px;right:12px;bottom:calc(70px + env(safe-area-inset-bottom));z-index:1050;background:var(--dark);color:var(--cream);border-radius:var(--r-btn);padding:9px 10px 9px 20px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 14px 34px rgba(0,0,0,.3);transform:translateY(140%);transition:transform .35s}
+.sticky-cta.show{transform:none}
+.sticky-cta span{font-size:.86rem;font-weight:600}
+.sticky-cta button{height:40px;padding:0 22px;border:none;border-radius:20px;background:var(--gold);color:#fff;font-weight:700;font-size:.85rem}
+/* ============ КНОПКА НАВЕРХ ============ */
+.to-top{position:fixed;right:18px;bottom:24px;z-index:1050;width:46px;height:46px;border-radius:50%;border:none;background:var(--dark);color:var(--cream);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:all .3s}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--gold);transform:translateY(-3px)}
+/* ============ АДАПТИВ ============ */
+@media (max-width:1024px){
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-media{order:-1;height:340px}
+  .about-grid{grid-template-columns:1fr}
+  .about-media{height:320px}
+}
+@media (max-width:900px){
+  .nav-links{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:var(--darker);flex-direction:column;gap:4px;padding:14px 6% 20px;border-bottom:1px solid rgba(196,149,106,.2)}
+  .nav-links.open{display:flex}
+  .nav-links a{display:block;padding:11px 4px;font-size:.95rem}
+  .burger{display:flex}
+  .call-btn span{display:none}
+  .call-btn{width:44px;padding:0;justify-content:center}
+}
+@media (max-width:768px){
+  section{padding:60px 4%}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .bottom-nav{display:grid}
+  .sticky-cta{display:flex}
+  .to-top{bottom:calc(126px + env(safe-area-inset-bottom));right:12px}
+  .cat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .ad-banner{flex-direction:column;align-items:flex-start;padding:20px 48px 20px 20px;gap:14px}
+  .ad-apply{width:100%}
+  .rev-summary{flex-direction:column;align-items:flex-start}
+  .toast-wrap{top:auto;bottom:calc(130px + env(safe-area-inset-bottom));right:12px;left:12px;max-width:none;align-items:center}
+  .modal{width:100%;height:100%;max-height:none;border-radius:0;padding:70px 20px 40px}
+  .overlay{padding:0}
+  .m-close{top:16px;right:16px}
+  .hero-content{padding:44px 5%}
+  .hours-box{padding:32px 22px}
+  .rev-form{padding:28px 20px}
+  footer{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+}
+@media (max-width:400px){
+  .menu-grid{grid-template-columns:1fr}
+  .cv-item{grid-template-columns:70px 1fr auto}
+  .cv-img{width:70px;height:70px}
+}
+@media (hover:none){
+  .m-card:hover,.fav-card:hover,.c-card:hover{transform:none}
+  .btn:active,.add-round:active{transform:scale(.94)}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG-СПРАЙТ ИКОНОК (Lucide-style) ============ -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <symbol id="i-food" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-thumb" viewBox="0 0 24 24"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-bread" viewBox="0 0 24 24"><path d="M4 10c0-3 3.6-5 8-5s8 2 8 5c0 1.5-1 2.4-1 4v3a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-3c0-1.6-1-2.5-1-4Z"/><path d="M9.5 9.5 8 11.5M13.5 9.5 12 11.5M17.5 9.5 16 11.5"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+  <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm-3 11.5V14l-3-3 4-3 2 3h2"/></symbol>
+  <symbol id="i-shop" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></symbol>
+</svg>
+
+<!-- ============ SVG-ИЛЛЮСТРАЦИИ БЛЮД («ФОТО») ============ -->
+<svg style="display:none" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20100a"/><stop offset="1" stop-color="#3d2314"/></linearGradient>
+    <linearGradient id="gBgW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a3618"/><stop offset="1" stop-color="#2e1a0e"/></linearGradient>
+    <linearGradient id="gBgC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ecd9"/><stop offset="1" stop-color="#e2cfae"/></linearGradient>
+    <radialGradient id="gGlow" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".4"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a6a3c"/><stop offset="1" stop-color="#6b4423"/></linearGradient>
+    <linearGradient id="gPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ef"/><stop offset="1" stop-color="#d8ccb6"/></linearGradient>
+    <linearGradient id="gPlateK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3d3d"/><stop offset="1" stop-color="#151515"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b45e"/><stop offset="1" stop-color="#a05a1e"/></linearGradient>
+    <linearGradient id="gPork" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d08040"/><stop offset="1" stop-color="#7c3f16"/></linearGradient>
+    <linearGradient id="gBeef" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94502c"/><stop offset="1" stop-color="#48200f"/></linearGradient>
+    <linearGradient id="gLamb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bc6a40"/><stop offset="1" stop-color="#6e3118"/></linearGradient>
+    <linearGradient id="gLav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2dca8"/><stop offset="1" stop-color="#c9a061"/></linearGradient>
+    <linearGradient id="gTom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ef6a4a"/><stop offset="1" stop-color="#a12622"/></linearGradient>
+    <linearGradient id="gGrn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cc06a"/><stop offset="1" stop-color="#4a7c3f"/></linearGradient>
+    <linearGradient id="gTea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e09a3a"/><stop offset="1" stop-color="#8a4a12"/></linearGradient>
+    <linearGradient id="gMetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e6e6e"/><stop offset="1" stop-color="#2e2e2e"/></linearGradient>
+    <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7cde6"/><stop offset="1" stop-color="#8aa6c8"/></linearGradient>
+  </defs>
+
+  <!-- HERO: мангал с шашлыком -->
+  <symbol id="pic-hero" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgD)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <ellipse cx="90" cy="70" rx="26" ry="40" fill="#fff" opacity=".05"/><ellipse cx="150" cy="55" rx="20" ry="34" fill="#fff" opacity=".06"/><ellipse cx="250" cy="60" rx="24" ry="38" fill="#fff" opacity=".05"/>
+    <rect x="52" y="176" width="296" height="52" rx="10" fill="url(#gMetal)"/><rect x="52" y="176" width="296" height="10" rx="5" fill="#8a8a8a" opacity=".6"/>
+    <rect x="70" y="228" width="12" height="52" fill="#242424"/><rect x="318" y="228" width="12" height="52" fill="#242424"/>
+    <g><circle cx="90" cy="200" r="9" fill="#ff7a29"/><circle cx="120" cy="204" r="8" fill="#ff9a4d"/><circle cx="150" cy="200" r="9" fill="#ff7a29"/><circle cx="180" cy="205" r="8" fill="#ffb347"/><circle cx="210" cy="200" r="9" fill="#ff7a29"/><circle cx="240" cy="204" r="8" fill="#ff9a4d"/><circle cx="270" cy="200" r="9" fill="#ff7a29"/><circle cx="300" cy="204" r="8" fill="#ffb347"/></g>
+    <g stroke="#d9d9d9" stroke-width="3"><line x1="60" y1="150" x2="340" y2="150"/><line x1="60" y1="166" x2="340" y2="166"/></g>
+    <g><rect x="86" y="136" width="34" height="26" rx="9" fill="url(#gGold)"/><rect x="128" y="136" width="34" height="26" rx="9" fill="url(#gPork)"/><rect x="170" y="136" width="34" height="26" rx="9" fill="url(#gGold)"/><rect x="212" y="136" width="34" height="26" rx="9" fill="url(#gLamb)"/><rect x="254" y="136" width="34" height="26" rx="9" fill="url(#gPork)"/><rect x="107" y="152" width="34" height="26" rx="9" fill="url(#gLamb)"/><rect x="149" y="152" width="34" height="26" rx="9" fill="url(#gGold)"/><rect x="191" y="152" width="34" height="26" rx="9" fill="url(#gPork)"/><rect x="233" y="152" width="34" height="26" rx="9" fill="url(#gGold)"/><rect x="275" y="152" width="30" height="26" rx="9" fill="url(#gLamb)"/></g>
+    <g fill="#ffb347"><path d="M100 176c6-10 2-16 8-24 4 10 10 12 8 24z" opacity=".9"/><path d="M180 176c6-12 0-18 8-26 4 12 10 14 8 26z" opacity=".85"/><path d="M260 176c6-10 2-16 8-24 4 10 10 12 8 24z" opacity=".9"/></g>
+    <g fill="#ff7a29" opacity=".8"><path d="M140 178c4-8 1-12 6-18 3 8 7 9 6 18z"/><path d="M220 178c4-8 1-12 6-18 3 8 7 9 6 18z"/><path d="M300 178c4-8 1-12 6-18 3 8 7 9 6 18z"/></g>
+  </symbol>
+
+  <!-- Куриный шашлык -->
+  <symbol id="pic-chicken" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgW)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <rect y="216" width="400" height="84" fill="url(#gWood)"/>
+    <ellipse cx="200" cy="212" rx="150" ry="46" fill="url(#gPlate)"/>
+    <g stroke="#cfcfcf" stroke-width="4"><line x1="70" y1="196" x2="330" y2="176"/><line x1="80" y1="216" x2="340" y2="196"/></g>
+    <g><rect x="100" y="176" width="42" height="32" rx="11" fill="url(#gGold)"/><rect x="150" y="172" width="42" height="32" rx="11" fill="url(#gGold)"/><rect x="200" y="168" width="42" height="32" rx="11" fill="url(#gGold)"/><rect x="250" y="164" width="42" height="32" rx="11" fill="url(#gGold)"/><rect x="116" y="196" width="42" height="32" rx="11" fill="url(#gGold)"/><rect x="166" y="192" width="42" height="32" rx="11" fill="url(#gGold)"/><rect x="216" y="188" width="42" height="32" rx="11" fill="url(#gGold)"/><rect x="266" y="184" width="42" height="32" rx="11" fill="url(#gGold)"/></g>
+    <g stroke="#5a2c0e" stroke-width="3" opacity=".55" fill="none"><path d="M112 184q10 6 20 2"/><path d="M162 180q10 6 20 2"/><path d="M212 176q10 6 20 2"/><path d="M262 172q10 6 20 2"/></g>
+    <g fill="none" stroke="#b23a48" stroke-width="5"><circle cx="120" cy="222" r="12"/><circle cx="146" cy="228" r="10"/><circle cx="286" cy="216" r="11"/></g>
+    <g fill="url(#gGrn)"><ellipse cx="250" cy="224" rx="16" ry="7"/><ellipse cx="272" cy="230" rx="13" ry="6"/><ellipse cx="180" cy="232" rx="14" ry="6"/></g>
+    <g stroke="#fff" stroke-width="3" opacity=".22" fill="none"><path d="M160 140c8-14-6-20 4-34"/><path d="M220 132c8-14-6-20 4-34"/></g>
+  </symbol>
+
+  <!-- Шашлык из свинины -->
+  <symbol id="pic-pork" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgD)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <rect y="220" width="400" height="80" fill="#191919"/>
+    <ellipse cx="200" cy="214" rx="152" ry="44" fill="url(#gPlateK)"/>
+    <g stroke="#d9d9d9" stroke-width="4"><line x1="76" y1="190" x2="324" y2="178"/><line x1="84" y1="212" x2="332" y2="200"/></g>
+    <g><rect x="104" y="170" width="46" height="34" rx="12" fill="url(#gPork)"/><rect x="158" y="166" width="46" height="34" rx="12" fill="url(#gPork)"/><rect x="212" y="162" width="46" height="34" rx="12" fill="url(#gPork)"/><rect x="118" y="192" width="46" height="34" rx="12" fill="url(#gPork)"/><rect x="172" y="188" width="46" height="34" rx="12" fill="url(#gPork)"/><rect x="226" y="184" width="46" height="34" rx="12" fill="url(#gPork)"/></g>
+    <g stroke="#3a1608" stroke-width="3.4" opacity=".6" fill="none"><path d="M116 180q12 7 24 2"/><path d="M170 176q12 7 24 2"/><path d="M224 172q12 7 24 2"/><path d="M130 202q12 7 24 2"/><path d="M184 198q12 7 24 2"/></g>
+    <g fill="#d1264a"><circle cx="120" cy="232" r="4"/><circle cx="134" cy="238" r="3.4"/><circle cx="250" cy="230" r="4"/><circle cx="266" cy="236" r="3.4"/><circle cx="290" cy="226" r="3.6"/></g>
+    <g fill="none" stroke="#8e2f3f" stroke-width="4"><path d="M282 208a14 14 0 0 1 26 6"/><path d="M96 214a12 12 0 0 1 22 6"/></g>
+    <g fill="url(#gGrn)"><ellipse cx="200" cy="236" rx="15" ry="6"/><ellipse cx="222" cy="240" rx="12" ry="5"/></g>
+  </symbol>
+
+  <!-- Шашлык из говядины -->
+  <symbol id="pic-beef" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgD)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <rect x="46" y="180" width="308" height="86" rx="18" fill="url(#gWood)"/>
+    <g stroke="#cfcfcf" stroke-width="4"><line x1="80" y1="196" x2="320" y2="188"/></g>
+    <g><rect x="104" y="172" width="44" height="34" rx="11" fill="url(#gBeef)"/><rect x="156" y="168" width="44" height="34" rx="11" fill="url(#gBeef)"/><rect x="208" y="164" width="44" height="34" rx="11" fill="url(#gBeef)"/><rect x="260" y="160" width="44" height="34" rx="11" fill="url(#gBeef)"/></g>
+    <g stroke="#2a0f06" stroke-width="3.2" opacity=".65" fill="none"><path d="M116 182q11 6 22 2"/><path d="M168 178q11 6 22 2"/><path d="M220 174q11 6 22 2"/><path d="M272 170q11 6 22 2"/></g>
+    <g fill="url(#gTom)"><circle cx="120" cy="230" r="13"/><circle cx="150" cy="240" r="11"/><circle cx="290" cy="226" r="12"/></g>
+    <g fill="#fff" opacity=".5"><circle cx="116" cy="226" r="3.4"/><circle cx="147" cy="236" r="2.8"/><circle cx="286" cy="222" r="3"/></g>
+    <g stroke="url(#gGrn)" stroke-width="4" fill="none"><path d="M200 236q20-8 44-4"/><path d="M206 244q18-6 36-4"/></g>
+  </symbol>
+
+  <!-- Шашлык из баранины -->
+  <symbol id="pic-lamb" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgW)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <ellipse cx="200" cy="222" rx="160" ry="42" fill="url(#gLav)"/>
+    <g fill="#b98d4f" opacity=".6"><circle cx="120" cy="228" r="5"/><circle cx="180" cy="238" r="4"/><circle cx="260" cy="230" r="5"/><circle cx="300" cy="220" r="4"/></g>
+    <g stroke="#d9d9d9" stroke-width="4"><line x1="76" y1="188" x2="324" y2="180"/></g>
+    <g><rect x="100" y="164" width="40" height="32" rx="10" fill="url(#gLamb)"/><rect x="146" y="166" width="20" height="28" rx="8" fill="#f3e3c3"/><rect x="172" y="160" width="40" height="32" rx="10" fill="url(#gLamb)"/><rect x="218" y="162" width="20" height="28" rx="8" fill="#f3e3c3"/><rect x="244" y="156" width="40" height="32" rx="10" fill="url(#gLamb)"/></g>
+    <g stroke="#3a1608" stroke-width="3" opacity=".55" fill="none"><path d="M110 174q10 6 20 2"/><path d="M182 170q10 6 20 2"/><path d="M254 166q10 6 20 2"/></g>
+    <g fill="none" stroke="#e8e0d0" stroke-width="4"><circle cx="130" cy="214" r="10"/><circle cx="290" cy="206" r="9"/></g>
+    <g fill="url(#gGrn)"><ellipse cx="210" cy="216" rx="14" ry="6"/></g>
+  </symbol>
+
+  <!-- Люля-кебаб -->
+  <symbol id="pic-lyulya" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgW)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <ellipse cx="200" cy="220" rx="158" ry="42" fill="url(#gLav)"/>
+    <g stroke="#d9d9d9" stroke-width="5"><line x1="66" y1="186" x2="334" y2="186"/></g>
+    <rect x="96" y="164" width="208" height="42" rx="21" fill="url(#gPork)"/>
+    <g stroke="#5a2408" stroke-width="3.4" opacity=".6" fill="none"><path d="M120 168v38M150 166v42M180 165v44M210 165v44M240 166v42M270 168v38"/></g>
+    <g fill="url(#gTom)"><circle cx="120" cy="228" r="14"/><circle cx="286" cy="224" r="13"/></g>
+    <g fill="#fff" opacity=".45"><circle cx="116" cy="224" r="3.4"/><circle cx="282" cy="220" r="3"/></g>
+    <g fill="url(#gGrn)"><ellipse cx="180" cy="232" rx="16" ry="6"/><ellipse cx="206" cy="238" rx="13" ry="5"/><ellipse cx="230" cy="230" rx="12" ry="5"/></g>
+    <g stroke="#fff" stroke-width="3" opacity=".2" fill="none"><path d="M180 140c8-14-6-20 4-32"/><path d="M230 136c8-14-6-20 4-32"/></g>
+  </symbol>
+
+  <!-- Курица гриль -->
+  <symbol id="pic-grill" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgW)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <rect y="226" width="400" height="74" fill="url(#gWood)"/>
+    <ellipse cx="200" cy="216" rx="158" ry="44" fill="url(#gPlate)"/>
+    <ellipse cx="200" cy="192" rx="86" ry="52" fill="url(#gGold)"/>
+    <ellipse cx="176" cy="176" rx="26" ry="14" fill="#ffd98a" opacity=".55"/>
+    <g fill="url(#gGold)"><ellipse cx="128" cy="206" rx="26" ry="16" transform="rotate(-24 128 206)"/><ellipse cx="272" cy="206" rx="26" ry="16" transform="rotate(24 272 206)"/><circle cx="112" cy="216" r="10"/><circle cx="288" cy="216" r="10"/></g>
+    <g stroke="#7a3c10" stroke-width="3" opacity=".5" fill="none"><path d="M168 196q16 10 34 6"/><path d="M200 210q16 8 32 2"/></g>
+    <g fill="url(#gGrn)"><ellipse cx="96" cy="236" rx="15" ry="6"/><ellipse cx="306" cy="236" rx="15" ry="6"/></g>
+    <g fill="url(#gTom)"><circle cx="330" cy="222" r="10"/><circle cx="72" cy="222" r="10"/></g>
+  </symbol>
+
+  <!-- Шаурма -->
+  <symbol id="pic-shawarma" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgC)"/>
+    <rect x="40" y="150" width="320" height="130" rx="10" fill="#d9b98c" transform="rotate(-3 200 215)"/>
+    <g transform="rotate(-3 200 215)" fill="#c9a061" opacity=".5"><path d="M60 170h300M60 200h300M60 230h300" stroke="#c9a061" stroke-width="2" fill="none"/></g>
+    <g transform="rotate(8 150 170)"><rect x="112" y="80" width="76" height="150" rx="34" fill="url(#gLav)"/><g stroke="#b9853c" stroke-width="4" opacity=".6"><path d="M120 110h60M118 140h64M118 170h64M120 200h60"/></g>
+      <ellipse cx="150" cy="86" rx="34" ry="20" fill="#f7ead0"/>
+      <g><rect x="128" y="72" width="16" height="14" rx="4" fill="url(#gPork)"/><rect x="146" y="68" width="15" height="14" rx="4" fill="url(#gTom)"/><rect x="160" y="74" width="14" height="12" rx="4" fill="url(#gGrn)"/><path d="M130 88q10 6 20 2t18 0" stroke="#fff" stroke-width="4" fill="none"/></g></g>
+    <g transform="rotate(-10 262 176)"><rect x="226" y="96" width="72" height="140" rx="32" fill="url(#gLav)"/><g stroke="#b9853c" stroke-width="4" opacity=".6"><path d="M234 126h56M232 154h60M232 182h60"/></g>
+      <ellipse cx="262" cy="102" rx="32" ry="18" fill="#f7ead0"/>
+      <g><rect x="242" y="88" width="15" height="13" rx="4" fill="url(#gPork)"/><rect x="258" y="85" width="14" height="13" rx="4" fill="url(#gGrn)"/><rect x="272" y="90" width="13" height="12" rx="4" fill="url(#gTom)"/></g></g>
+  </symbol>
+
+  <!-- Шаурма острая -->
+  <symbol id="pic-shawarma-spicy" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgC)"/><rect width="400" height="300" fill="#e5533d" opacity=".08"/>
+    <rect x="40" y="150" width="320" height="130" rx="10" fill="#d9b98c" transform="rotate(2 200 215)"/>
+    <g transform="rotate(-6 200 170)"><rect x="160" y="70" width="82" height="160" rx="36" fill="url(#gLav)"/><g stroke="#b9853c" stroke-width="4" opacity=".6"><path d="M168 104h66M166 136h70M166 168h70M168 200h66"/></g>
+      <ellipse cx="201" cy="78" rx="37" ry="21" fill="#f7ead0"/>
+      <g><rect x="178" y="62" width="16" height="14" rx="4" fill="url(#gPork)"/><rect x="196" y="58" width="15" height="14" rx="4" fill="url(#gTom)"/><rect x="212" y="64" width="14" height="12" rx="4" fill="url(#gGrn)"/><path d="M180 80q12 8 22 2t20 2" stroke="#d1262f" stroke-width="5" fill="none"/></g></g>
+    <g transform="rotate(24 300 220)"><path d="M282 214q22-14 40 0-8 16-24 14t-16-14z" fill="#d1262f"/><path d="M286 212q-8-6-12-4" stroke="#4a7c3f" stroke-width="5" fill="none"/></g>
+    <g fill="#d1262f"><circle cx="120" cy="230" r="5"/><circle cx="136" cy="242" r="4"/><circle cx="108" cy="246" r="3.4"/></g>
+  </symbol>
+
+  <!-- Лепёшка из тандыра -->
+  <symbol id="pic-lepyoshka" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgC)"/>
+    <rect x="30" y="170" width="340" height="110" rx="14" fill="#e8dcc8"/>
+    <g stroke="#d3c3a6" stroke-width="3" fill="none"><path d="M50 200q60 14 120 0t180 6M40 240q80 12 160 0t160 4"/></g>
+    <circle cx="150" cy="176" r="76" fill="url(#gLav)"/>
+    <circle cx="150" cy="176" r="52" fill="#e9c98e"/>
+    <g fill="#b9853c"><circle cx="150" cy="150" r="3"/><circle cx="172" cy="160" r="3"/><circle cx="176" cy="184" r="3"/><circle cx="158" cy="200" r="3"/><circle cx="134" cy="198" r="3"/><circle cx="124" cy="176" r="3"/><circle cx="132" cy="156" r="3"/><circle cx="150" cy="176" r="3.4"/></g>
+    <g fill="#f7e8c8"><ellipse cx="110" cy="140" rx="4" ry="2.4" transform="rotate(20 110 140)"/><ellipse cx="190" cy="136" rx="4" ry="2.4" transform="rotate(-16 190 136)"/><ellipse cx="204" cy="196" rx="4" ry="2.4"/><ellipse cx="100" cy="206" rx="4" ry="2.4" transform="rotate(30 100 206)"/></g>
+    <circle cx="268" cy="196" r="62" fill="url(#gLav)"/>
+    <circle cx="268" cy="196" r="42" fill="#e9c98e"/>
+    <g fill="#b9853c"><circle cx="268" cy="176" r="2.8"/><circle cx="286" cy="186" r="2.8"/><circle cx="288" cy="206" r="2.8"/><circle cx="272" cy="218" r="2.8"/><circle cx="252" cy="212" r="2.8"/><circle cx="248" cy="190" r="2.8"/></g>
+    <g stroke="#fff" stroke-width="3" opacity=".3" fill="none"><path d="M120 110c6-12-4-16 3-26"/><path d="M250 130c6-12-4-16 3-26"/></g>
+  </symbol>
+
+  <!-- Самса -->
+  <symbol id="pic-samsa" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgW)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <ellipse cx="200" cy="220" rx="150" ry="42" fill="url(#gPlate)"/>
+    <g><path d="M120 208q-8-44 34-52t44 40q-40 22-78 12z" fill="url(#gGold)"/><path d="M196 200q-6-42 36-48t42 40q-38 20-78 8z" fill="url(#gGold)"/><path d="M158 232q-4-38 34-44t40 36q-36 18-74 8z" fill="#d99a4e"/></g>
+    <g stroke="#8a5a23" stroke-width="2.6" opacity=".6" fill="none"><path d="M132 176q22-10 44 2M208 168q22-10 42 2M170 204q20-9 40 2"/></g>
+    <g fill="#f7e8c8"><circle cx="150" cy="180" r="2.4"/><circle cx="166" cy="172" r="2.4"/><circle cx="226" cy="172" r="2.4"/><circle cx="242" cy="180" r="2.4"/><circle cx="190" cy="208" r="2.4"/><circle cx="206" cy="202" r="2.4"/></g>
+    <g fill="url(#gGrn)"><ellipse cx="290" cy="228" rx="14" ry="6"/><ellipse cx="104" cy="230" rx="12" ry="5"/></g>
+  </symbol>
+
+  <!-- Овощи гриль -->
+  <symbol id="pic-veg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgW)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <ellipse cx="200" cy="220" rx="152" ry="42" fill="url(#gPlate)"/>
+    <g stroke="#d9d9d9" stroke-width="4"><line x1="76" y1="190" x2="324" y2="182"/><line x1="84" y1="212" x2="332" y2="204"/></g>
+    <g><rect x="100" y="170" width="30" height="30" rx="8" fill="url(#gGrn)"/><rect x="136" y="168" width="30" height="30" rx="15" fill="url(#gTom)"/><rect x="172" y="166" width="30" height="30" rx="8" fill="#f2c94c"/><rect x="208" y="164" width="30" height="30" rx="14" fill="#5a3a6e"/><rect x="244" y="162" width="30" height="30" rx="8" fill="url(#gGrn)"/><rect x="280" y="160" width="30" height="30" rx="15" fill="url(#gTom)"/></g>
+    <g><rect x="112" y="192" width="30" height="30" rx="14" fill="#5a3a6e"/><rect x="148" y="190" width="30" height="30" rx="8" fill="#f2c94c"/><rect x="184" y="188" width="30" height="30" rx="15" fill="url(#gTom)"/><rect x="220" y="186" width="30" height="30" rx="8" fill="url(#gGrn)"/><rect x="256" y="184" width="30" height="30" rx="12" fill="#f5efe0"/><rect x="292" y="182" width="28" height="30" rx="8" fill="url(#gGrn)"/></g>
+    <g stroke="#3a2008" stroke-width="3" opacity=".55" fill="none"><path d="M106 180l18 10M142 178l18 10M214 174l18 10M286 170l18 10M118 202l18 10M190 198l18 10"/></g>
+  </symbol>
+
+  <!-- Чай восточный -->
+  <symbol id="pic-tea" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgD)"/><rect width="400" height="300" fill="url(#gGlow)"/>
+    <rect y="224" width="400" height="76" fill="url(#gWood)"/>
+    <ellipse cx="180" cy="232" rx="64" ry="14" fill="url(#gPlate)"/>
+    <path d="M156 140c-6 26-10 44 2 62s44 18 56 0 8-36 2-62z" fill="url(#gTea)"/>
+    <path d="M156 140c-6 26-10 44 2 62s44 18 56 0 8-36 2-62z" fill="none" stroke="#f5ede0" stroke-width="3" opacity=".7"/>
+    <ellipse cx="186" cy="142" rx="30" ry="8" fill="#f0b45e"/>
+    <path d="M160 150c-4 22-6 36 2 50" stroke="#ffd98a" stroke-width="4" opacity=".5" fill="none"/>
+    <g stroke="#4a7c3f" stroke-width="3" fill="none"><path d="M206 132q10-14 4-26"/><path d="M210 122q8-4 12-2"/></g>
+    <g fill="url(#gGrn)"><ellipse cx="212" cy="104" rx="7" ry="4"/><ellipse cx="222" cy="118" rx="6" ry="3.4"/></g>
+    <ellipse cx="286" cy="222" rx="36" ry="10" fill="url(#gPlate)"/>
+    <path d="M262 196q24-10 48 0-4 22-24 22t-24-22z" fill="url(#gGold)"/>
+    <g stroke="#fff" stroke-width="3" opacity=".25" fill="none"><path d="M176 116c6-14-6-18 3-30"/><path d="M198 112c6-14-6-18 3-30"/></g>
+  </symbol>
+
+  <!-- Айран -->
+  <symbol id="pic-ayran" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gBgC)"/>
+    <rect y="228" width="400" height="72" fill="url(#gWood)"/>
+    <rect x="160" y="96" width="80" height="132" rx="14" fill="#fdfdf6"/>
+    <rect x="160" y="96" width="80" height="132" rx="14" fill="none" stroke="#cbb astro" stroke-width="0"/>
+    <rect x="160" y="96" width="80" height="132" rx="14" fill="none" stroke="#c9bfa8" stroke-width="3"/>
+    <rect x="166" y="104" width="68" height="20" rx="10" fill="#ffffff"/>
+    <g fill="#e8f0e0" opacity=".9"><rect x="176" y="140" width="20" height="20" rx="5" transform="rotate(12 186 150)"/><rect x="204" y="164" width="18" height="18" rx="5" transform="rotate(-14 213 173)"/></g>
+    <g fill="url(#gGrn)"><ellipse cx="238" cy="92" rx="14" ry="6" transform="rotate(-24 238 92)"/><ellipse cx="252" cy="102" rx="12" ry="5" transform="rotate(16 252 102)"/></g>
+    <g fill="#fff" opacity=".7"><circle cx="150" cy="180" r="4"/><circle cx="252" cy="150" r="3.4"/><circle cx="146" cy="140" r="3"/></g>
+    <ellipse cx="200" cy="232" rx="70" ry="12" fill="#00000022"/>
+  </symbol>
+
+  <!-- Интерьер кафе -->
+  <symbol id="pic-interior" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+    <rect width="400" height="300" fill="url(#gWall)"/>
+    <polygon points="40,0 130,0 60,300 0,300" fill="#fff" opacity=".14"/>
+    <rect y="238" width="400" height="62" fill="#c9bfa8"/>
+    <g stroke="#3d2817" stroke-width="3"><line x1="120" y1="0" x2="120" y2="66"/><line x1="200" y1="0" x2="200" y2="86"/><line x1="280" y1="0" x2="280" y2="56"/></g>
+    <g><circle cx="120" cy="76" r="12" fill="#ffd98a"/><circle cx="200" cy="96" r="12" fill="#ffd98a"/><circle cx="280" cy="66" r="12" fill="#ffd98a"/></g>
+    <g fill="#ffd98a" opacity=".25"><circle cx="120" cy="76" r="26"/><circle cx="200" cy="96" r="26"/><circle cx="280" cy="66" r="26"/></g>
+    <rect x="150" y="40" width="100" height="150" rx="6" fill="#2e8b8b" opacity=".85"/>
+    <g stroke="#256f6f" stroke-width="3" fill="none"><path d="M170 44v142M200 44v142M230 44v142"/></g>
+    <g><ellipse cx="100" cy="196" rx="52" ry="14" fill="#f5ede0"/><rect x="92" y="196" width="16" height="52" fill="#8a6a4a"/><ellipse cx="100" cy="192" rx="20" ry="6" fill="#e8dcc8"/></g>
+    <g fill="#8a5a33"><rect x="40" y="176" width="12" height="70" rx="4"/><rect x="40" y="150" width="12" height="34" rx="6"/><rect x="150" y="180" width="12" height="66" rx="4"/><rect x="150" y="152" width="12" height="36" rx="6"/></g>
+    <g><ellipse cx="300" cy="200" rx="56" ry="15" fill="#f5ede0"/><rect x="292" y="200" width="16" height="48" fill="#8a6a4a"/></g>
+    <g fill="#8a5a33"><rect x="248" y="182" width="12" height="64" rx="4"/><rect x="248" y="154" width="12" height="34" rx="6"/><rect x="344" y="182" width="12" height="64" rx="4"/><rect x="344" y="154" width="12" height="34" rx="6"/></g>
+    <g><rect x="356" y="120" width="26" height="24" rx="4" fill="#b0b8c0"/><g fill="url(#gGrn)"><circle cx="362" cy="112" r="8"/><circle cx="372" cy="106" r="9"/><circle cx="380" cy="114" r="7"/></g></g>
+    <g><rect x="60" y="132" width="22" height="20" rx="4" fill="#b0b8c0"/><g fill="url(#gGrn)"><circle cx="66" cy="126" r="7"/><circle cx="75" cy="121" r="8"/></g></g>
+  </symbol>
+</svg>
+
+<div id="progressBar" aria-hidden="true"></div>
+
+<!-- ============ ШАПКА ============ -->
+<header class="nav">
+  <a class="logo" href="#home">Хан <span>Шашлык</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#specials">Фавориты</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#hours">Часы работы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="icon-btn" id="cartBtn" aria-label="Открыть корзину">
+      <svg class="ic"><use href="#i-cart"/></svg>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="call-btn" id="callBtn" aria-label="Позвонить">
+      <svg class="ic"><use href="#i-phone"/></svg><span>Позвонить</span>
+    </button>
+    <button class="burger" id="burger" aria-label="Открыть меню навигации"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home" style="padding:0">
+    <div class="hero-content">
+      <div class="sec-tag">Шаурма · Шашлык · Тандыр</div>
+      <h1>Хан <em>Шашлык</em></h1>
+      <div class="hero-divider"></div>
+      <p class="hero-desc">Настоящий огонь, свежее мясо и царский вкус. Каждый кусочек — история кавказского гостеприимства.</p>
+      <div class="hero-chips">
+        <span class="hchip"><svg class="ic"><use href="#i-pin"/></svg>п. г. т. Сабурово, 74А</span>
+        <span class="hchip"><svg class="ic"><use href="#i-clock"/></svg><span id="heroStatus">08:00–23:00</span></span>
+        <span class="hchip"><svg class="ic"><use href="#i-flame"/></svg>Готовим на углях</span>
+      </div>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-gold">Смотреть меню</a>
+        <button class="btn btn-ghost" id="heroCallBtn"><svg class="ic"><use href="#i-phone"/></svg>Позвонить</button>
+      </div>
+    </div>
+    <div class="hero-media sk"><svg class="dish" id="heroDish" role="img" aria-label="Шашлык на мангале"><use href="#pic-hero"/></svg></div>
+  </section>
+
+  <!-- ============ КАТЕГОРИИ ============ -->
+  <section class="categories" aria-label="Категории блюд">
+    <div class="cat-grid">
+      <a class="cat-item" href="#menu" style="text-decoration:none"><span class="cat-ico"><svg class="ic"><use href="#i-flame"/></svg></span><span class="cat-label">Шашлыки на углях</span></a>
+      <a class="cat-item" href="#menu" style="text-decoration:none"><span class="cat-ico"><svg class="ic"><use href="#i-food"/></svg></span><span class="cat-label">Свежая шаурма</span></a>
+      <a class="cat-item" href="#menu" style="text-decoration:none"><span class="cat-ico"><svg class="ic"><use href="#i-bread"/></svg></span><span class="cat-label">Лепёшки из тандыра</span></a>
+      <a class="cat-item" href="#menu" style="text-decoration:none"><span class="cat-ico"><svg class="ic"><use href="#i-cup"/></svg></span><span class="cat-label">Чай и напитки</span></a>
+    </div>
+  </section>
+
+  <!-- ============ РЕКЛАМНЫЙ БАННЕР (1 место) ============ -->
+  <div class="ad-wrap">
+    <div class="ad-banner" id="adBanner" role="region" aria-label="Акция">
+      <div class="ad-left">
+        <span class="ad-flame"><svg class="ic"><use href="#i-flame"/></svg></span>
+        <div>
+          <div class="ad-title">Скидка 20% на первый заказ!</div>
+          <div class="ad-sub">Введите промокод при оформлении</div>
+        </div>
+        <span class="ad-code">HAN20</span>
+        <span class="ad-timer"><svg class="ic"><use href="#i-clock"/></svg><span id="adTimer">—</span></span>
+      </div>
+      <button class="ad-apply" id="adApply">Применить промокод</button>
+      <button class="ad-close" id="adClose" aria-label="Скрыть рекламу"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+
+  <!-- ============ ФАВОРИТЫ ============ -->
+  <section class="specials" id="specials">
+    <div class="spec-top">
+      <div>
+        <div class="sec-tag">Выбор гостей</div>
+        <h2 class="sec-title">Блюда <em>Хана</em></h2>
+      </div>
+      <div class="spec-arrows">
+        <button class="arrow-btn" id="favPrev" aria-label="Назад"><svg class="ic"><use href="#i-left"/></svg></button>
+        <button class="arrow-btn" id="favNext" aria-label="Вперёд"><svg class="ic"><use href="#i-right"/></svg></button>
+      </div>
+    </div>
+    <div class="fav-track" id="favTrack"></div>
+  </section>
+
+  <!-- ============ МЕНЮ ============ -->
+  <section class="menu-section" id="menu">
+    <div class="sec-head">
+      <div class="sec-tag">Наше меню</div>
+      <h2 class="sec-title">Выберите <em>любимое</em></h2>
+    </div>
+    <div class="menu-tools">
+      <div class="search-wrap">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" id="searchInput" placeholder="Поиск по меню: шашлык, шаурма, лепёшка…" aria-label="Поиск по меню">
+      </div>
+      <div class="chips" id="filterChips" role="group" aria-label="Фильтры">
+        <button class="chip active" data-f="all">Все</button>
+        <button class="chip" data-f="spicy">Острое</button>
+        <button class="chip" data-f="veg">Вегетарианское</button>
+        <button class="chip" data-f="hit">Хит продаж</button>
+        <button class="chip" data-f="new">Новинки</button>
+        <button class="chip" data-f="cheap">До 300 ₽</button>
+      </div>
+      <div class="sort-row">
+        <label for="sortSelect">Сортировка:</label>
+        <select id="sortSelect">
+          <option value="pop">По популярности</option>
+          <option value="price-asc">Сначала дешевле</option>
+          <option value="price-desc">Сначала дороже</option>
+          <option value="name">По названию</option>
+        </select>
+      </div>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- ============ О НАС ============ -->
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div class="about-media sk"><svg class="dish" role="img" aria-label="Интерьер кафе"><use href="#pic-interior"/></svg></div>
+      <div>
+        <div class="sec-tag">О нас</div>
+        <h2 class="sec-title">Хорошее мясо — <em>лучшие дни</em></h2>
+        <p>«Хан Шашлык» — семейная шашлычная в сердце Сабурово. Мы маринуем мясо по домашним рецептам, жарим на берёзовых углях и печём лепёшки в настоящем тандыре.</p>
+        <p>Приходите семьёй, берите с собой или заказывайте доставку — у нас всегда тепло, вкусно и по-домашнему уютно.</p>
+        <div class="stats">
+          <div class="stat"><b>7</b><span>лет у мангала</span></div>
+          <div class="stat"><b>12+</b><span>фирменных блюд</span></div>
+          <div class="stat"><b>15 000</b><span>довольных гостей</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ЧАСЫ РАБОТЫ ============ -->
+  <section class="hours" id="hours">
+    <div class="hours-box">
+      <div class="sec-tag" style="text-align:center">Часы работы</div>
+      <h2>Мы открыты для вас</h2>
+      <div class="hrow"><span>Понедельник</span><b>08:00–23:00</b></div>
+      <div class="hrow"><span>Вторник</span><b>08:00–23:00</b></div>
+      <div class="hrow"><span>Среда</span><b>08:00–23:00</b></div>
+      <div class="hrow"><span>Четверг</span><b>08:00–23:00</b></div>
+      <div class="hrow"><span>Пятница</span><b>08:00–23:00</b></div>
+      <div class="hrow"><span>Суббота</span><b>08:00–23:00</b></div>
+      <div class="hrow"><span>Воскресенье</span><b>08:00–23:00</b></div>
+      <div class="hstatus" id="hoursStatus"></div>
+    </div>
+  </section>
+
+  <!-- ============ КОНТАКТЫ ============ -->
+  <section class="contacts" id="contacts">
+    <div class="sec-head">
+      <div class="sec-tag">Контакты</div>
+      <h2 class="sec-title">Как нас <em>найти</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="c-card"><span class="c-ico"><svg class="ic"><use href="#i-pin"/></svg></span><h4>Адрес</h4><p>п. г. т. Сабурово, 74А</p></div>
+      <div class="c-card"><span class="c-ico"><svg class="ic"><use href="#i-phone"/></svg></span><h4>Телефон</h4><a href="tel:+79309800770">+7 (930) 980-07-70</a></div>
+      <div class="c-card"><span class="c-ico"><svg class="ic"><use href="#i-clock"/></svg></span><h4>Режим работы</h4><p>Ежедневно 08:00–23:00</p></div>
+    </div>
+    <div class="map-box">
+      <iframe title="Карта: п. г. т. Сабурово, 74А" loading="lazy" src="https://yandex.ru/map-widget/v1/?text=%D0%A1%D0%B0%D0%B1%D1%83%D1%80%D0%BE%D0%B2%D0%BE%2074%D0%90&z=15"></iframe>
+    </div>
+  </section>
+
+  <!-- ============ ОТЗЫВЫ ============ -->
+  <section class="reviews" id="reviews">
+    <div class="sec-head">
+      <div class="sec-tag">Отзывы</div>
+      <h2 class="sec-title">Слова <em>гостей</em></h2>
+    </div>
+    <div class="rev-summary">
+      <div class="rev-avg">
+        <b id="revAvg">5.0</b>
+        <div><div class="stars" id="revStars">★★★★★</div><small id="revCount">на основе 0 отзывов</small></div>
+      </div>
+      <div class="rev-controls">
+        <div class="chips" id="revFilter" role="group" aria-label="Фильтр по оценке">
+          <button class="chip active" data-r="all">Все</button>
+          <button class="chip" data-r="5">5 ★</button>
+          <button class="chip" data-r="4">4 ★</button>
+          <button class="chip" data-r="3">3 ★</button>
+        </div>
+        <select id="revSort" aria-label="Сортировка отзывов" style="height:38px;border-radius:12px;border:1px solid var(--cream2);background:#fff;font-size:.82rem;padding:0 10px">
+          <option value="date">Сначала новые</option>
+          <option value="rating">По рейтингу</option>
+        </select>
+      </div>
+    </div>
+    <div class="rev-grid" id="revGrid"></div>
+    <form class="rev-form" id="reviewForm" novalidate>
+      <h3>Оставьте свой отзыв</h3>
+      <div class="f-group"><label for="revName">Ваше имя</label><input id="revName" type="text" placeholder="Как вас зовут?" maxlength="40"></div>
+      <div class="f-group"><label id="rateLabel">Ваша оценка</label>
+        <div class="rate-input" id="rateInput" role="radiogroup" aria-labelledby="rateLabel">
+          <button type="button" data-v="1" aria-label="1 звезда">★</button>
+          <button type="button" data-v="2" aria-label="2 звезды">★</button>
+          <button type="button" data-v="3" aria-label="3 звезды">★</button>
+          <button type="button" data-v="4" aria-label="4 звезды">★</button>
+          <button type="button" data-v="5" aria-label="5 звёзд">★</button>
+        </div>
+      </div>
+      <div class="f-group"><label for="revText">Ваш отзыв</label><textarea id="revText" placeholder="Расскажите о вашем опыте…" maxlength="500"></textarea></div>
+      <button type="submit" class="btn btn-gold" style="width:100%">Отправить отзыв</button>
+    </form>
+  </section>
+</main>
+
+<!-- ============ ФУТЕР ============ -->
+<footer>
+  <div class="f-logo">Хан <span>Шашлык</span></div>
+  <p class="f-slogan">«Хорошее мясо — лучшие дни»</p>
+  <div class="f-links">
+    <a href="#menu">Меню</a><a href="#specials">Фавориты</a><a href="#about">О нас</a>
+    <a href="#hours">Часы работы</a><a href="#contacts">Контакты</a><a href="#reviews">Отзывы</a>
+  </div>
+  <div class="f-bottom">© 2026 Хан Шашлык · п. г. т. Сабурово, 74А · +7 (930) 980-07-70</div>
+</footer>
+
+<!-- ============ КОРЗИНА: ОТДЕЛЬНАЯ ВКЛАДКА ============ -->
+<div class="cart-view" id="cartView" role="dialog" aria-modal="true" aria-label="Корзина">
+  <div class="cv-head">
+    <button class="icon-btn" id="cvBack" aria-label="Назад"><svg class="ic"><use href="#i-left"/></svg></button>
+    <h2>Корзина</h2><small id="cvCount"></small>
+  </div>
+  <div class="cv-body"><div class="cv-list" id="cvList"></div></div>
+  <div class="cv-foot">
+    <div class="cv-foot-in">
+      <div class="promo-row">
+        <input id="promoInput" placeholder="Промокод" aria-label="Промокод">
+        <button class="promo-apply" id="promoApply">Применить</button>
+        <span class="promo-chip" id="promoChip">HAN20 −20% <button id="promoRemove" aria-label="Убрать промокод"><svg class="ic"><use href="#i-x"/></svg></button></span>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Способ получения">
+        <label><input type="radio" name="delType" value="pickup" checked><span><svg class="ic"><use href="#i-shop"/></svg>Самовывоз</span></label>
+        <label><input type="radio" name="delType" value="delivery"><span><svg class="ic"><use href="#i-bike"/></svg>Доставка</span></label>
+      </div>
+      <div class="t-row"><span>Товары</span><span id="cvSub">0 ₽</span></div>
+      <div class="t-row disc" id="cvDiscRow" style="display:none"><span>Скидка HAN20</span><span id="cvDisc">−0 ₽</span></div>
+      <div class="t-row" id="cvDelRow"><span>Доставка</span><span id="cvDel">0 ₽</span></div>
+      <div class="t-total"><span>Итого</span><b id="cvTotal">0 ₽</b></div>
+      <button class="checkout-btn" id="checkoutBtn">Оформить заказ <svg class="ic"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ МОДАЛКА: ПОЗВОНИТЬ ============ -->
+<div class="overlay" id="callModal" role="dialog" aria-modal="true" aria-label="Позвонить нам">
+  <div class="modal">
+    <button class="m-close" data-close="callModal" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="call-ico"><svg class="ic"><use href="#i-phone"/></svg></div>
+    <h2>Позвоните нам</h2>
+    <a class="call-num" href="tel:+79309800770">+7 (930) 980-07-70</a>
+    <p class="call-hours">Ежедневно 08:00–23:00 · п. г. т. Сабурово, 74А</p>
+    <a class="btn btn-gold" href="tel:+79309800770"><svg class="ic"><use href="#i-phone"/></svg>Позвонить</a>
+    <a class="btn btn-wa" href="https://wa.me/79309800770" target="_blank" rel="noopener"><svg class="ic"><use href="#i-msg"/></svg>Написать в WhatsApp</a>
+  </div>
+</div>
+
+<!-- ============ МОДАЛКА: ОФОРМЛЕНИЕ ============ -->
+<div class="overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Оформление заказа">
+  <div class="modal">
+    <button class="m-close" data-close="checkoutModal" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button>
+    <h2 style="margin-bottom:18px">Оформление заказа</h2>
+    <div class="co-summary"><h4>Ваш заказ</h4><div id="coLines"></div><div class="co-total"><span>Итого</span><b id="coTotal">0 ₽</b></div></div>
+    <form id="checkoutForm" novalidate>
+      <div class="f-group"><label for="coName">Ваше имя *</label><input id="coName" type="text" placeholder="Иван" maxlength="40"></div>
+      <div class="f-group"><label for="coPhone">Телефон *</label><input id="coPhone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__"></div>
+      <div class="f-group" id="coAddrWrap" style="display:none"><label for="coAddr">Адрес доставки *</label><input id="coAddr" type="text" placeholder="Улица, дом, квартира"></div>
+      <div class="f-group"><label for="coComment">Комментарий</label><textarea id="coComment" placeholder="Пожелания к заказу…" style="min-height:70px"></textarea></div>
+      <button type="submit" class="btn btn-gold" style="width:100%">Подтвердить заказ</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ МОДАЛКА: УСПЕХ ============ -->
+<div class="overlay" id="successModal" role="dialog" aria-modal="true" aria-label="Заказ принят">
+  <div class="modal" style="text-align:center">
+    <div class="success-ico"><svg class="ic"><use href="#i-check"/></svg></div>
+    <h2>Заказ принят!</h2>
+    <p class="s-text" style="margin-top:10px">Мы перезвоним вам в течение 5 минут для подтверждения. Спасибо, что выбрали «Хан Шашлык»!</p>
+    <button class="btn btn-dark" data-close="successModal" style="width:100%">Отлично</button>
+  </div>
+</div>
+
+<!-- ============ ТОСТЫ / НАВИГАЦИЯ / CTA ============ -->
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<nav class="bottom-nav" aria-label="Мобильная навигация">
+  <button class="bn-btn active" data-go="#home"><svg class="ic"><use href="#i-home"/></svg>Главная</button>
+  <button class="bn-btn" data-go="#menu"><svg class="ic"><use href="#i-food"/></svg>Меню</button>
+  <button class="bn-btn" id="bnCart"><svg class="ic"><use href="#i-cart"/></svg>Корзина<span class="bn-badge" id="bnBadge">0</span></button>
+  <button class="bn-btn" data-go="#reviews"><svg class="ic"><use href="#i-star"/></svg>Отзывы</button>
+  <button class="bn-btn" id="bnCall"><svg class="ic"><use href="#i-phone"/></svg>Позвонить</button>
+</nav>
+
+<div class="sticky-cta" id="stickyCta"><span id="stickyText"></span><button id="stickyBtn">Заказать</button></div>
+<button class="to-top" id="toTop" aria-label="Наверх"><svg class="ic"><use href="#i-up"/></svg></button>
+
+<script>
+/* ================= ДАННЫЕ МЕНЮ ================= */
+const MENU = [
+  {id:1,  name:'Шашлык из курицы',    desc:'Сочное куриное бедро в фирменном маринаде',        price:350, img:'pic-chicken',        tags:['hit'],        pop:95},
+  {id:2,  name:'Шашлык из свинины',   desc:'Нежная свиная шейка, классический маринад',        price:450, img:'pic-pork',           tags:['hit'],        pop:98},
+  {id:3,  name:'Шашлык из говядины',  desc:'Отборная говядина, 12 часов маринования',          price:500, img:'pic-beef',           tags:[],             pop:80},
+  {id:4,  name:'Шашлык из баранины',  desc:'Молодая баранина с курдюком, по-кавказски',        price:550, img:'pic-lamb',           tags:['new'],        pop:70},
+  {id:5,  name:'Люля-кебаб',          desc:'Рубленое мясо с зеленью и специями на шампуре',    price:380, img:'pic-lyulya',         tags:['spicy'],      pop:85},
+  {id:6,  name:'Курица гриль',        desc:'Целая курица с золотистой корочкой',               price:400, img:'pic-grill',          tags:[],             pop:75},
+  {id:7,  name:'Шаурма классическая', desc:'Мясо, свежие овощи и фирменный соус в лаваше',     price:250, img:'pic-shawarma',       tags:['hit'],        pop:92},
+  {id:8,  name:'Шаурма острая',       desc:'Для любителей погорячее: перец чили и острый соус',price:280, img:'pic-shawarma-spicy', tags:['spicy','new'],pop:78},
+  {id:9,  name:'Лепёшка из тандыра',  desc:'Горячая, ароматная, с кунжутом',                   price:80,  img:'pic-lepyoshka',      tags:['veg'],        pop:88},
+  {id:10, name:'Самса с мясом',       desc:'Хрустящее слоёное тесто, сочная начинка',          price:120, img:'pic-samsa',          tags:[],             pop:74},
+  {id:11, name:'Овощи гриль',         desc:'Перец, баклажан, томат и шампиньоны с дымком',     price:200, img:'pic-veg',            tags:['veg'],        pop:65},
+  {id:12, name:'Чай восточный',       desc:'Чёрный чай с чабрецом, подаём с мёдом',            price:100, img:'pic-tea',            tags:['veg'],        pop:60},
+  {id:13, name:'Айран',               desc:'Освежающий кисломолочный напиток со льдом',        price:80,  img:'pic-ayran',          tags:['veg'],        pop:58}
+];
+const DELIVERY_FEE = 150, FREE_DELIVERY_FROM = 1500, PROMO_CODE = 'HAN20', PROMO_RATE = 0.2;
+
+/* ================= УТИЛИТЫ ================= */
+const $  = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function debounce(fn, ms){ let t; return (...a)=>{ clearTimeout(t); t = setTimeout(()=>fn(...a), ms); }; }
+const dishSVG = (id, cls) => '<svg class="'+(cls||'dish')+'" aria-hidden="true"><use href="#'+id+'"/></svg>';
+function relDate(iso){
+  const d = Math.floor((Date.now() - new Date(iso).getTime()) / 864e5);
+  if (d <= 0) return 'сегодня';
+  if (d === 1) return 'вчера';
+  if (d < 7)  return d + ' дн. назад';
+  if (d < 30) return Math.floor(d/7) + ' нед. назад';
+  return new Date(iso).toLocaleDateString('ru-RU');
+}
+
+/* ================= ТОСТЫ ================= */
+function toast(msg, type){
+  type = type || 'success';
+  const icons = {success:'i-check', error:'i-x', info:'i-tag'};
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = '<span class="t-ico"><svg class="ic"><use href="#'+icons[type]+'"/></svg></span><span>'+msg+'</span>';
+  $('#toastWrap').appendChild(el);
+  setTimeout(()=>{ el.classList.add('out'); setTimeout(()=>el.remove(), 320); }, 3000);
+}
+
+/* ================= КОРЗИНА ================= */
+let cart  = store.get('han_cart', []);
+let promo = store.get('han_promo', null);
+
+function cartCalc(){
+  const sub = cart.reduce((s,i)=> s + i.price * i.qty, 0);
+  const count = cart.reduce((s,i)=> s + i.qty, 0);
+  const disc = promo ? Math.round(sub * PROMO_RATE) : 0;
+  const delType = document.querySelector('input[name="delType"]:checked').value;
+  const base = sub - disc;
+  const del = (delType === 'delivery' && count > 0) ? (base >= FREE_DELIVERY_FROM ? 0 : DELIVERY_FEE) : 0;
+  return {sub, count, disc, del, total: base + del, delType};
+}
+function updateCartUI(){
+  const c = cartCalc();
+  [ ['#cartBadge', c.count], ['#bnBadge', c.count] ].forEach(p=>{
+    const el = $(p[0]); el.textContent = p[1]; el.classList.toggle('on', p[1] > 0);
+  });
+  const st = $('#stickyCta');
+  if (c.count > 0){ $('#stickyText').textContent = c.count + ' шт · ' + fmt(c.total); st.classList.add('show'); }
+  else st.classList.remove('show');
+  $('#checkoutBtn').disabled = c.count === 0;
+}
+function pulseBadge(){
+  const b = $('#cartBadge'); b.classList.remove('pulse'); void b.offsetWidth; b.classList.add('pulse');
+}
+function flyToCart(imgId, srcEl){
+  if (!srcEl || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = srcEl.getBoundingClientRect(), t = $('#cartBtn').getBoundingClientRect();
+  const fly = document.createElement('div');
+  fly.className = 'fly'; fly.innerHTML = dishSVG(imgId);
+  fly.style.left = (r.left + r.width/2 - 26) + 'px'; fly.style.top = (r.top + r.height/2 - 26) + 'px';
+  document.body.appendChild(fly);
+  const dx = (t.left + t.width/2) - (r.left + r.width/2), dy = (t.top + t.height/2) - (r.top + r.height/2);
+  requestAnimationFrame(()=>{ fly.style.transform = 'translate('+dx+'px,'+dy+'px) scale(.25)'; fly.style.opacity = '.35'; });
+  setTimeout(()=>fly.remove(), 750);
+}
+function addToCart(id, srcEl){
+  const item = MENU.find(m=>m.id === id); if (!item) return;
+  const found = cart.find(i=>i.id === id);
+  if (found) found.qty++; else cart.push({id:item.id, name:item.name, price:item.price, img:item.img, qty:1});
+  store.set('han_cart', cart);
+  updateCartUI(); renderCartView(); pulseBadge(); flyToCart(item.img, srcEl);
+  toast(item.name + ' — добавлено в корзину');
+}
+function changeQty(id, d){
+  const it = cart.find(i=>i.id === id); if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) cart = cart.filter(i=>i.id !== id);
+  store.set('han_cart', cart); updateCartUI(); renderCartView();
+}
+function removeItem(id, el){
+  const done = ()=>{ cart = cart.filter(i=>i.id !== id); store.set('han_cart', cart); updateCartUI(); renderCartView(); toast('Товар удалён из корзины','info'); };
+  if (el){ el.classList.add('removing'); setTimeout(done, 240); } else done();
+}
+/* свайп влево для удаления (мобильные) */
+function bindSwipe(el, id){
+  let sx = 0, dx = 0;
+  el.addEventListener('touchstart', e=>{ sx = e.touches[0].clientX; dx = 0; }, {passive:true});
+  el.addEventListener('touchmove', e=>{ dx = e.touches[0].clientX - sx; if (dx < 0) el.style.transform = 'translateX('+Math.max(dx,-120)+'px)'; }, {passive:true});
+  el.addEventListener('touchend', ()=>{ if (dx < -80) removeItem(id, el); else el.style.transform = ''; });
+}
+function renderCartView(){
+  const list = $('#cvList'), c = cartCalc();
+  $('#cvCount').textContent = c.count ? c.count + ' шт' : '';
+  if (!cart.length){
+    list.innerHTML = '<div class="cv-empty"><svg class="ic"><use href="#i-cart"/></svg><h3>Ваша корзина пуста</h3><p>Добавьте что-нибудь вкусное из нашего меню!</p><button class="btn btn-gold" id="cvToMenu">Перейти к меню</button></div>';
+    $('#cvToMenu').onclick = ()=>{ closeCartView(); document.getElementById('menu').scrollIntoView({behavior:'smooth'}); };
+  } else {
+    list.innerHTML = cart.map(i =>
+      '<div class="cv-item" data-id="'+i.id+'">'+
+        '<div class="cv-img sk">'+dishSVG(i.img)+'</div>'+
+        '<div><div class="cv-name">'+i.name+'</div><div class="cv-each">'+fmt(i.price)+' / шт</div>'+
+          '<div class="qty"><button data-q="-1" aria-label="Меньше"><svg class="ic"><use href="#i-minus"/></svg></button><b>'+i.qty+'</b><button data-q="1" aria-label="Больше"><svg class="ic"><use href="#i-plus"/></svg></button></div>'+
+        '</div>'+
+        '<div class="cv-right"><span class="cv-sum">'+fmt(i.price*i.qty)+'</span><button class="cv-del" aria-label="Удалить"><svg class="ic"><use href="#i-trash"/></svg></button></div>'+
+      '</div>').join('');
+    $$('#cvList .cv-item').forEach(el=>{
+      const id = +el.dataset.id;
+      bindSwipe(el, id);
+      el.querySelector('[data-q="-1"]').onclick = ()=>changeQty(id,-1);
+      el.querySelector('[data-q="1"]').onclick  = ()=>changeQty(id, 1);
+      el.querySelector('.cv-del').onclick = ()=>removeItem(id, el);
+    });
+  }
+  $('#cvSub').textContent = fmt(c.sub);
+  $('#cvDiscRow').style.display = c.disc ? 'flex' : 'none';
+  $('#cvDisc').textContent = '−' + fmt(c.disc);
+  $('#cvDelRow').style.display = c.delType === 'delivery' ? 'flex' : 'none';
+  $('#cvDel').textContent = c.del === 0 && c.count ? 'Бесплатно' : fmt(c.del);
+  $('#cvTotal').textContent = fmt(c.total);
+  $('#promoChip').classList.toggle('on', !!promo);
+}
+function openCartView(){ renderCartView(); $('#cartView').classList.add('open'); document.body.classList.add('lock'); }
+function closeCartView(){ $('#cartView').classList.remove('open'); document.body.classList.remove('lock'); }
+
+/* ================= РЕНДЕР МЕНЮ И ФАВОРИТОВ ================= */
+const mState = {q:'', f:'all', s:'pop'};
+function badgesHTML(tags){
+  let h = '';
+  if (tags.includes('hit'))   h += '<span class="bdg hit">ХИТ</span>';
+  if (tags.includes('new'))   h += '<span class="bdg new">NEW</span>';
+  if (tags.includes('spicy')) h += '<span class="bdg spicy">ОСТРОЕ</span>';
+  return h ? '<div class="badges">'+h+'</div>' : '';
+}
+function renderMenu(){
+  let arr = MENU.filter(m=>{
+    const q = mState.q.trim().toLowerCase();
+    if (q && m.name.toLowerCase().indexOf(q) === -1 && m.desc.toLowerCase().indexOf(q) === -1) return false;
+    if (mState.f === 'spicy') return m.tags.includes('spicy');
+    if (mState.f === 'veg')   return m.tags.includes('veg');
+    if (mState.f === 'hit')   return m.tags.includes('hit');
+    if (mState.f === 'new')   return m.tags.includes('new');
+    if (mState.f === 'cheap') return m.price <= 300;
+    return true;
+  });
+  if (mState.s === 'price-asc')  arr.sort((a,b)=>a.price-b.price);
+  if (mState.s === 'price-desc') arr.sort((a,b)=>b.price-a.price);
+  if (mState.s === 'name')       arr.sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+  if (mState.s === 'pop')        arr.sort((a,b)=>b.pop-a.pop);
+  const grid = $('#menuGrid');
+  if (!arr.length){ grid.innerHTML = '<div class="m-empty">Ничего не нашлось… попробуйте другой запрос</div>'; return; }
+  grid.innerHTML = arr.map((m,i)=>
+    '<article class="m-card" style="animation-delay:'+(i*45)+'ms">'+
+      '<div class="m-img sk">'+badgesHTML(m.tags)+dishSVG(m.img)+'</div>'+
+      '<div class="m-body"><h4>'+m.name+'</h4><p>'+m.desc+'</p>'+
+      '<div class="m-row"><span class="m-price">'+fmt(m.price)+'</span>'+
+      '<button class="add-round" data-add="'+m.id+'" aria-label="Добавить в корзину"><svg class="ic"><use href="#i-plus"/></svg></button></div></div>'+
+    '</article>').join('');
+  $$('#menuGrid [data-add]').forEach(b=> b.onclick = e=> addToCart(+b.dataset.add, e.currentTarget.closest('.m-card').querySelector('.m-img')));
+}
+function renderFavs(){
+  const top = MENU.slice().sort((a,b)=>b.pop-a.pop).slice(0,6);
+  $('#favTrack').innerHTML = top.map(m=>
+    '<article class="fav-card"><div class="fav-img sk">'+dishSVG(m.img)+'</div>'+
+    '<div class="fav-body"><div><div class="fav-name">'+m.name+'</div><div class="fav-price">'+fmt(m.price)+'</div></div>'+
+    '<button class="add-round" data-add="'+m.id+'" aria-label="Добавить в корзину"><svg class="ic"><use href="#i-plus"/></svg></button></div></article>').join('');
+  $$('#favTrack [data-add]').forEach(b=> b.onclick = e=> addToCart(+b.dataset.add, e.currentTarget.closest('.fav-card').querySelector('.fav-img')));
+}
+
+/* ================= ОТЗЫВЫ ================= */
+const DAY = 864e5;
+let reviews = store.get('han_reviews', null);
+if (!reviews){
+  reviews = [
+    {id:'s1', name:'Александр', rating:5, text:'Лучший шашлык в округе! Мясо сочное, маринад идеальный. Хожу сюда каждую неделю с семьёй.', date:new Date(Date.now()-5*DAY).toISOString(),  likes:12},
+    {id:'s2', name:'Мария',     rating:5, text:'Лепёшки из тандыра — это что-то невероятное! А шаурма просто бомба. Рекомендую всем!',     date:new Date(Date.now()-12*DAY).toISOString(), likes:8},
+    {id:'s3', name:'Дмитрий',   rating:4, text:'Атмосфера как дома, цены адекватные, порции большие. Особенно нравится курица гриль!',     date:new Date(Date.now()-20*DAY).toISOString(), likes:5}
+  ];
+  store.set('han_reviews', reviews);
+}
+let likesSet = store.get('han_likes', []);
+const rState = {f:'all', s:'date'};
+let myRating = 0;
+
+function renderReviews(){
+  const all = reviews;
+  const avg = all.length ? (all.reduce((s,r)=>s+r.rating,0)/all.length) : 0;
+  $('#revAvg').textContent = avg.toFixed(1);
+  $('#revStars').textContent = '★'.repeat(Math.round(avg)) + '☆'.repeat(5-Math.round(avg));
+  const plural = n => { const m10=n%10, m100=n%100; return (m10===1&&m100!==11)?'отзыва':((m10>=2&&m10<=4&&(m100<12||m100>14))?'отзывов':'отзывов'); };
+  $('#revCount').textContent = 'на основе ' + all.length + ' ' + plural(all.length);
+  let arr = all.filter(r=> rState.f === 'all' || r.rating === +rState.f);
+  arr.sort((a,b)=> rState.s === 'date' ? new Date(b.date)-new Date(a.date) : b.rating-a.rating);
+  $('#revGrid').innerHTML = arr.length ? arr.map((r,i)=>
+    '<article class="rev-card" style="animation-delay:'+(i*45)+'ms">'+
+      '<div class="rev-head"><span class="rev-ava">'+r.name.charAt(0).toUpperCase()+'</span>'+
+      '<div><div class="rev-name">'+r.name+(r.isNew?' <span class="new-bdg">Новый</span>':'')+'</div><div class="rev-date">'+relDate(r.date)+'</div></div></div>'+
+      '<div class="rev-stars">'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</div>'+
+      '<p class="rev-text">«'+r.text+'»</p>'+
+      '<button class="rev-like'+(likesSet.includes(r.id)?' liked':'')+'" data-like="'+r.id+'"><svg class="ic"><use href="#i-thumb"/></svg><span>'+r.likes+'</span></button>'+
+    '</article>').join('') : '<div class="m-empty" style="grid-column:1/-1">Отзывов с такой оценкой пока нет</div>';
+  $$('#revGrid [data-like]').forEach(b=> b.onclick = ()=>{
+    const id = b.dataset.like, r = reviews.find(x=>x.id === id);
+    if (likesSet.includes(id)){ likesSet = likesSet.filter(x=>x!==id); r.likes--; }
+    else { likesSet.push(id); r.likes++; }
+    store.set('han_likes', likesSet); store.set('han_reviews', reviews); renderReviews();
+  });
+}
+$('#rateInput').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if (!b) return;
+  myRating = +b.dataset.v;
+  $$('#rateInput button').forEach(x=> x.classList.toggle('on', +x.dataset.v <= myRating));
+});
+$('#reviewForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const name = $('#revName'), text = $('#revText');
+  name.classList.remove('err'); text.classList.remove('err');
+  if (name.value.trim().length < 2){ name.classList.add('err'); toast('Ошибка: имя должно быть не короче 2 символов','error'); return; }
+  if (text.value.trim().length < 10){ text.classList.add('err'); toast('Ошибка: текст отзыва должен быть не короче 10 символов','error'); return; }
+  if (!myRating){ toast('Ошибка: пожалуйста, поставьте оценку','error'); return; }
+  reviews.unshift({id:'u'+Date.now(), name:name.value.trim(), rating:myRating, text:text.value.trim(), date:new Date().toISOString(), likes:0, isNew:true});
+  store.set('han_reviews', reviews);
+  renderReviews();
+  e.target.reset(); myRating = 0; $$('#rateInput button').forEach(x=>x.classList.remove('on'));
+  toast('Спасибо за ваш отзыв!');
+});
+
+/* ================= МОДАЛКИ ================= */
+function openModal(id){ $('#'+id).classList.add('open'); document.body.classList.add('lock'); }
+function closeModal(id){ $('#'+id).classList.remove('open'); if (!$('.overlay.open') && !$('#cartView').classList.contains('open')) document.body.classList.remove('lock'); }
+$$('[data-close]').forEach(b=> b.onclick = ()=> closeModal(b.dataset.close));
+$$('.overlay').forEach(o=> o.addEventListener('click', e=>{ if (e.target === o) closeModal(o.id); }));
+
+/* ================= ОФОРМЛЕНИЕ ЗАКАЗА ================= */
+function openCheckout(){
+  const c = cartCalc();
+  if (!c.count){ toast('Корзина пуста — добавьте блюда','error'); return; }
+  $('#coLines').innerHTML = cart.map(i=>'<div class="co-line"><span>'+i.name+' × '+i.qty+'</span><span>'+fmt(i.price*i.qty)+'</span></div>').join('')
+    + (c.disc ? '<div class="co-line" style="color:var(--okd)"><span>Скидка HAN20</span><span>−'+fmt(c.disc)+'</span></div>' : '')
+    + (c.delType==='delivery' ? '<div class="co-line"><span>Доставка</span><span>'+(c.del?fmt(c.del):'Бесплатно')+'</span></div>' : '');
+  $('#coTotal').textContent = fmt(c.total);
+  $('#coAddrWrap').style.display = c.delType === 'delivery' ? 'block' : 'none';
+  openModal('checkoutModal');
+}
+/* маска телефона */
+$('#coPhone').addEventListener('input', e=>{
+  let d = e.target.value.replace(/\D/g,'');
+  if (d.startsWith('8')) d = '7' + d.slice(1);
+  if (!d.startsWith('7')) d = '7' + d;
+  d = d.slice(0,11);
+  let r = '+7';
+  if (d.length > 1) r += ' (' + d.slice(1,4);
+  if (d.length >= 5) r += ') ' + d.slice(4,7);
+  if (d.length >= 8) r += '-' + d.slice(7,9);
+  if (d.length >= 10) r += '-' + d.slice(9,11);
+  e.target.value = r;
+});
+$('#checkoutForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const c = cartCalc();
+  const name = $('#coName'), phone = $('#coPhone'), addr = $('#coAddr');
+  [name, phone, addr].forEach(x=>x.classList.remove('err'));
+  if (name.value.trim().length < 2){ name.classList.add('err'); toast('Ошибка: укажите имя','error'); return; }
+  if (phone.value.replace(/\D/g,'').length !== 11){ phone.classList.add('err'); toast('Ошибка: введите телефон полностью','error'); return; }
+  if (c.delType === 'delivery' && addr.value.trim().length < 5){ addr.classList.add('err'); toast('Ошибка: укажите адрес доставки','error'); return; }
+  console.log('Заказ:', {name:name.value, phone:phone.value, type:c.delType, address:addr.value, comment:$('#coComment').value, items:cart, total:c.total});
+  cart = []; promo = null; store.set('han_cart', cart); store.set('han_promo', promo);
+  updateCartUI(); renderCartView();
+  closeModal('checkoutModal'); closeCartView();
+  e.target.reset();
+  openModal('successModal');
+  toast('Заказ успешно оформлен! Мы перезвоним');
+});
+
+/* ================= ПРОМОКОД И РЕКЛАМА ================= */
+function applyPromo(code){
+  if (code.toUpperCase().trim() !== PROMO_CODE){ toast('Промокод не найден','error'); return false; }
+  promo = PROMO_CODE; store.set('han_promo', promo);
+  updateCartUI(); renderCartView();
+  toast('Промокод HAN20 применён! Скидка 20%');
+  return true;
+}
+$('#promoApply').onclick = ()=> applyPromo($('#promoInput').value);
+$('#promoRemove').onclick = ()=>{ promo = null; store.set('han_promo', promo); updateCartUI(); renderCartView(); toast('Промокод убран','info'); };
+$('#adApply').onclick = ()=>{ if (applyPromo('HAN20')) document.getElementById('menu').scrollIntoView({behavior:'smooth'}); };
+(function initAd(){
+  if (store.get('han_ad_hidden', false)){ const b = $('#adBanner'); if (b) b.parentElement.remove(); return; }
+  let dl = store.get('han_ad_dl', 0);
+  if (!dl || dl < Date.now()){ dl = Date.now() + (2*24+14)*3600*1000; store.set('han_ad_dl', dl); }
+  const tick = ()=>{
+    let s = Math.max(0, Math.floor((dl - Date.now())/1000));
+    const d = Math.floor(s/86400); s -= d*86400;
+    const h = String(Math.floor(s/3600)).padStart(2,'0'); s -= h*3600;
+    const m = String(Math.floor(s/60)).padStart(2,'0');
+    const ss = String(s%60).padStart(2,'0');
+    const el = $('#adTimer'); if (el) el.textContent = 'Действует ещё '+d+'д '+h+':'+m+':'+ss;
+  };
+  tick(); setInterval(tick, 1000);
+  $('#adClose').onclick = ()=>{ const b = $('#adBanner'); b.classList.add('hide'); setTimeout(()=>{ b.parentElement.remove(); store.set('han_ad_hidden', true); }, 300); };
+})();
+
+/* ================= СТАТУС ОТКРЫТО/ЗАКРЫТО ================= */
+function updateStatus(){
+  const h = new Date().getHours(), open = h >= 8 && h < 23;
+  $('#hoursStatus').innerHTML = '<span class="dot'+(open?'':' off')+'"></span>' + (open ? '<b>Сейчас открыто</b> — ждём вас до 23:00!' : '<b>Сейчас закрыто</b> — откроемся в 08:00');
+  $('#heroStatus').textContent = open ? 'Открыто · 08:00–23:00' : 'Откроемся в 08:00';
+}
+updateStatus(); setInterval(updateStatus, 60000);
+
+/* ================= НАВИГАЦИЯ / СКРОЛЛ ================= */
+$('#burger').onclick = ()=> $('#navLinks').classList.toggle('open');
+$$('#navLinks a').forEach(a=> a.onclick = ()=> $('#navLinks').classList.remove('open'));
+$('#cartBtn').onclick = openCartView;
+$('#bnCart').onclick  = openCartView;
+$('#stickyBtn').onclick = openCartView;
+$('#cvBack').onclick  = closeCartView;
+$('#checkoutBtn').onclick = openCheckout;
+$('#callBtn').onclick = ()=> openModal('callModal');
+$('#heroCallBtn').onclick = ()=> openModal('callModal');
+$('#bnCall').onclick  = ()=> openModal('callModal');
+$$('.bn-btn[data-go]').forEach(b=> b.onclick = ()=>{
+  $$('.bn-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+  document.querySelector(b.dataset.go).scrollIntoView({behavior:'smooth'});
+});
+$('#favPrev').onclick = ()=> $('#favTrack').scrollBy({left:-280, behavior:'smooth'});
+$('#favNext').onclick = ()=> $('#favTrack').scrollBy({left: 280, behavior:'smooth'});
+document.addEventListener('keydown', e=>{
+  if (e.key !== 'Escape') return;
+  if ($('#successModal').classList.contains('open')) closeModal('successModal');
+  else if ($('#checkoutModal').classList.contains('open')) closeModal('checkoutModal');
+  else if ($('#callModal').classList.contains('open')) closeModal('callModal');
+  else if ($('#cartView').classList.contains('open')) closeCartView();
+  else $('#navLinks').classList.remove('open');
+});
+/* поиск, фильтры, сортировка */
+$('#searchInput').addEventListener('input', debounce(e=>{ mState.q = e.target.value; renderMenu(); }, 250));
+$('#filterChips').addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if (!c) return;
+  $$('#filterChips .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active');
+  mState.f = c.dataset.f; renderMenu();
+});
+$('#sortSelect').onchange = e=>{ mState.s = e.target.value; renderMenu(); };
+$('#revFilter').addEventListener('click', e=>{
+  const c = e.target.closest('.chip'); if (!c) return;
+  $$('#revFilter .chip').forEach(x=>x.classList.remove('active')); c.classList.add('active');
+  rState.f = c.dataset.r; renderReviews();
+});
+$('#revSort').onchange = e=>{ rState.s = e.target.value; renderReviews(); };
+$$('input[name="delType"]').forEach(r=> r.onchange = ()=>{ updateCartUI(); renderCartView(); });
+
+/* скролл: прогресс-бар, кнопка наверх, параллакс hero */
+let ticking = false;
+function onScroll(){
+  const y = window.scrollY;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('#progressBar').style.width = (max > 0 ? (y/max*100) : 0) + '%';
+  $('#toTop').classList.toggle('show', y > 500);
+  const hd = $('#heroDish');
+  if (hd && y < innerHeight) hd.style.transform = 'translate3d(0,'+(y*0.12)+'px,0) scale(1.06)';
+  ticking = false;
+}
+addEventListener('scroll', ()=>{ if (!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+$('#toTop').onclick = ()=> scrollTo({top:0, behavior:'smooth'});
+
+/* ================= СТАРТ ================= */
+renderFavs();
+renderMenu();
+renderReviews();
+renderCartView();
+updateCartUI();
+addEventListener('load', ()=> document.body.classList.add('loaded'));
+setTimeout(()=> document.body.classList.add('loaded'), 1200);
+</script>
+</body>
+</html>
